@@ -42,7 +42,7 @@ includes \code{m + 1} visits, including baseline.}
 \item{bias}{Additive measurement bias applied to postbaseline active-treatment
 measurements only.}
 
-\item{Bias}{fractional multiplicative bias bias applied to postbaseline active-treatment
+\item{Bias}{fractional multiplicative bias applied to postbaseline active-treatment
 measurements only.}
 
 \item{Sigma}{between-patient standard deviation for the annual eGFR slope.}
@@ -60,7 +60,8 @@ If \code{TTE = FALSE}, a list containing one component:
 \item{GFR}{A data frame containing the simulated longitudinal eGFR data,
 treatment indicators, baseline values, observed eGFR, change from
 baseline, percent change from baseline, event status, and follow-up
-time.}
+time. It also includes the true baseline GFR (\code{BASE_TRUE}) and the
+true GFR trajectory (\code{AVAL_TRUE}), before measurement error or bias.}
 }
 
 If \code{TTE = TRUE}, a list with two components:
@@ -68,7 +69,8 @@ If \code{TTE = TRUE}, a list with two components:
 \item{GFR}{A data frame containing the simulated longitudinal eGFR data,
 treatment indicators, baseline values, observed eGFR, change from
 baseline, percent change from baseline, event status, and follow-up
-time.}
+time. It also includes the true baseline GFR (\code{BASE_TRUE}) and the
+true GFR trajectory (\code{AVAL_TRUE}), before measurement error or bias.}
 \item{ADET}{A data frame containing derived KFRT and eGFR-based events.
 Event types are identified by \code{PARAMCD}, including \code{KFRT}, \code{E15}, \code{E57},
 \code{E50}, \code{E40}, and \code{GFR}.}
@@ -82,49 +84,43 @@ treatment-dependent measurement bias, and time to kidney failure
 replacement therapy (KFRT).
 }
 \details{
-The active-treatment effect is implemented as a combination of an additive
-effect on the annual eGFR slope and a proportional effect for patients with
-a negative random slope. The overall treatment effect is specified by
-\code{Delta}, while \code{annual_decline} specifies the annual eGFR decline in the
-control group.
+Patient-specific eGFR slopes are generated from the control-group annual
+decline, with between-patient variation determined by \code{Sigma}. The overall
+treatment effect, \code{Delta}, is split equally between an additive effect on
+annual slope and a proportional effect for active-treatment patients whose
+control-group slope draws are negative. Half of \code{Delta} is applied as a
+constant shift to the control-group annual slope; the other half is
+implemented proportionally, with the proportional scaling based on the
+control-group annual decline.
 
-When \code{sigma = NULL}, the within-patient measurement-error standard deviation
-is calculated from the predicted eGFR and is allowed to vary over time.
-Otherwise, the supplied value of \code{sigma} is used for all observations.
+Measurement error is normally distributed. When \code{sigma = NULL}, the
+measurement-error standard deviation is calculated separately for each
+visit as \code{sqrt(max(0.1, 0.67 * AVAL_TRUE))}. \code{AVAL_TRUE} is the latent eGFR
+trajectory based on the latent baseline and patient-specific slope.
+Otherwise, the supplied \code{sigma} is used.
 
-The parameter \code{bias} is an additive measurement bias applied only to
-postbaseline observations in the active-treatment group. Baseline
-measurements and all control-group measurements are unaffected by this bias.
+The additive measurement \code{bias} and fractional multiplicative
+measurement \code{Bias} apply only to postbaseline observations in the
+active-treatment group. The observed eGFR is multiplied by \code{1 + Bias} and
+then shifted by \code{bias}. Baseline and control-group measurements are
+unaffected. Observed eGFR is bounded below at zero, and percentage changes
+from baseline use the observed baseline measurement.
 
-KFRT event times are generated using patient- and treatment-specific event
-rates. The event rate depends on the latent eGFR trajectory and is forced
-to be very low when observed eGFR is above 30 and very high when observed
-eGFR is 7 or below.
+KFRT event times are generated using patient-specific rates that depend on
+the latent eGFR trajectory. The rate is 1 event per patient-year when the
+true GFR is 15 and 0.01 events per patient-year when it is 25. To reflect
+the role of observed eGFR in KFRT initiation, the rate is further calibrated
+to a very low value (\code{1e-6}) when observed eGFR is above 30 and a very high
+value (\code{1e+6}) when observed eGFR is 7 or below. Thus, patients with
+observed eGFR at or below 7 are assigned a very high KFRT rate, while those
+above 30 are assigned a very low rate. Conditional on eGFR, treatment does
+not directly affect the KFRT event rate; its effect on KFRT operates
+entirely through its impact on eGFR decline.
 
-Sustained eGFR-based events are evaluated over a one-month confirmation
-period. When \code{TTE = TRUE}, the returned \code{ADET} dataset contains KFRT and
-eGFR-based events, while the returned \code{GFR} dataset contains the simulated
-longitudinal laboratory data. When \code{TTE = FALSE}, only the \code{GFR} dataset is
-returned and no derived event dataset is generated.
-
-The treatment-group annual slope is calculated from the control-group slope
-and the specified overall treatment effect. The additive component is
-\code{Delta / 2}, and the proportional component is represented by
-\code{Delta / (2 * abs(annual_decline))}.
-
-Patient-specific slopes are generated by adding normally distributed
-between-patient variation with standard deviation \code{Sigma} to the control
-annual decline. Measurement error is normally distributed with standard
-deviation \code{sigma}, either supplied by the user or calculated as
-\code{sqrt(max(0.1, 0.67 * predicted_eGFR))}.
-
-The simulated observed eGFR is bounded below at zero after the measurement
-bias is applied. Percentage changes from baseline are calculated using the
-observed baseline measurement.
-
-When \code{TTE = TRUE}, sustained eGFR-based events are derived using a one-month
-confirmation period and combined with KFRT events in the \code{ADET} dataset.
-When \code{TTE = FALSE}, event derivation is skipped.
+Sustained eGFR-based events use a one-month confirmation period. When
+\code{TTE = TRUE}, \code{ADET} contains KFRT and eGFR-based events, while \code{GFR}
+contains the simulated longitudinal data. When \code{TTE = FALSE}, only \code{GFR}
+is returned and event derivation is skipped.
 }
 \examples{
 \dontrun{

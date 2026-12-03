@@ -1,28 +1,25 @@
 
 # hce 0.9.5
 
-### Bugs
-
-
 ### Updates
 
-* The function `IWP()` has been updated to return the output data frame with rows in their original order. 
+* Updated `IWP()` to preserve the original row order in the returned data frame.
 
-* The `GLL` family is updated to include the `lower.tail` argument and `log.p` argument for the `pGLL()` and `qGLL()` functions, consistent with other distribution functions in R.
+* Updated the `GLL` family of distributions to support the `lower.tail` and `log.p` arguments in `pGLL()` and `qGLL()`, consistent with standard R distribution functions.
 
 ### New
 
-* New function `oGLL()` in the `GLL` family of distributions, which computes the survival odds of the generalized log-logistic distribution. 
+* Added `QTR()` to fit generalized log-logistic (GLL) survival models and estimate the Quantile Time Ratio (QTR).
 
-* New function `simGFR()` to simulates longitudinal estimated glomerular filtration rate (eGFR) data. Simplified version of the `simKHCE()` function, which is designed to simulate eGFR data without the complexity of hierarchical composite endpoints.
+* Added `oGLL()` to compute the survival odds for the generalized log-logistic distribution.
 
-* New function `rlomaxET` to simulate random numbers from a Lomax distribution with with exponential truncation.
+* Added `simGFR()` to simulate longitudinal estimated glomerular filtration rate (eGFR) data. This function provides a simplified alternative to `simKHCE()`, allowing eGFR data simulation without deriving kidney hierarchical composite endpoints.
 
+* Added `rlomaxET()` to generate random numbers from the Lomax distribution with exponential truncation.
 
 ### Documentation
 
-* New vignette on Generalized Log-Logistic distributions (`GLL`). 
-
+* Added a new vignette describing the generalized log-logistic (GLL) family of distributions.
 
 # hce 0.9.4
 
