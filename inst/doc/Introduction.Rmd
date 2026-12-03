@@ -1,6 +1,6 @@
 ---
 title: "Introduction"
-date: "`r format(as.Date('2026-06-30'), '%d %B, %Y')`"
+date: "`r format(as.Date('2026-12-01'), '%d %B, %Y')`"
 author:
   - name: "Samvel B. Gasparyan"
     affiliation: https://gasparyan.co/
@@ -147,15 +147,6 @@ deltaWO()
 
 The function `deltaWO()` calculates threshold-adjusted win odds [@gasparyan2026univariate]. 
 
-### Simulations
-
-```{r eval=FALSE}
-simORD()
-simHCE()
-simTTE()
-simKHCE()
-```
-
 
 ### Power and sample size
 
@@ -180,21 +171,35 @@ plot.hce()
 
 A plot method for `hce` objects (created by `as_hce()`) to provide the ordinal dominance graph [@bamber1975area].
 
-### Extras
+### Parametric Distributions
 
 ```{r eval=FALSE}
 rweibullGF()
+rlomaxET()
 dGLL()
 pGLL()
 qGLL()
+oGLL()
 rGLL()
 hGLL()
 HGLL()
+QTR()
 ```
 
-The **generalized log-logistic (GLL)** distributions arise as the marginal distributions of the **Weibull-Gamma frailty model**. For comparison, one can use `rweibullGF()`, which implements the random frailty formulation, and compare its output with the generalized log-logistic distribution functions: density `dGLL()`, distribution function `pGLL()`, quantile function `qGLL()`, random generation `rGLL()`, hazard function `hGLL()`, and cumulative hazard function `HGLL()`.
+The **generalized log-logistic (GLL)** distributions arise as the marginal distributions of the **Weibull-Gamma frailty model**. For comparison, one can use `rweibullGF()`, which implements the random frailty formulation, and compare its output with the generalized log-logistic distribution functions: density `dGLL()`, distribution function `pGLL()`, quantile function `qGLL()`, random generation `rGLL()`, hazard function `hGLL()`, cumulative hazard function `HGLL()`, and survival odds `oGLL()`.
 
 These distributions form the basis for constructing two-outcome hierarchical composite endpoints with death and hospitalization in the generalized illness-death model implemented in `simTTE()`.
+
+### Simulations
+
+```{r eval=FALSE}
+simORD()
+simHCE()
+simTTE()
+simKHCE()
+simGFR()
+```
+
 
 ### Helpers
 

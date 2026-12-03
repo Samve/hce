@@ -142,12 +142,12 @@ The number of ties is more than halved, leading to a larger estimated treatment 
 
 ## Examples
 
-Here we provide examples of HCE using in clinical trials from different therapeutic areas. General considerations for creating HCEs can be found in @gasparyan2022design, @khce1.
+Here we provide examples of HCE using in clinical trials from different therapeutic areas. General considerations for creating HCEs can be found in [@gasparyan2022design], [@khce1].
 
 
 ### Kidney HCE
 
-The kidney HCE defined in @khce2 has the following ordinal outcomes (for the review of the topic see @khce1).
+The kidney HCE [@khce2] has the following ordinal outcomes.
 
 
 ```{r echo=FALSE}
@@ -174,7 +174,7 @@ dat$GROUP <- factor(dat$GROUP, levels = Order)
 table(dat$GROUP, dat$TRTP)
 ```
 
-This dataset is derived from `ADSL` which contains baseline characteristics, `ADLB` laboratory measurements of kidney function, and `ADET` for the time-to-event outcomes with their timing. For the detailed derivation see the [Technical Appendix](https://cdn-links.lww.com/permalink/jsn/e/jsn_2023_09_29_heerspink_1_sdc1.pdf) in @khce2.
+This dataset is derived from `ADSL` which contains baseline characteristics, `ADLB` laboratory measurements of kidney function, and `ADET` for the time-to-event outcomes with their timing. For the detailed derivation see the [Technical Appendix](https://cdn-links.lww.com/permalink/jsn/e/jsn_2023_09_29_heerspink_1_sdc1.pdf) [@khce2].
 
 
 ### COVID-19
@@ -198,7 +198,7 @@ Patients in the category `I` are compared using the timing of the event, with an
 
 ### Heart Failure
 
-In the Heart Failure population (see @kondo2023use) the following HCE was considered
+In the Heart Failure population [@kondo2023use] the following HCE was considered
 
 ```{r echo=FALSE}
 HCE3 <- data.frame(Order = c("I", "II", "III", "IV"), 

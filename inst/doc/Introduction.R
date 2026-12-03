@@ -36,12 +36,6 @@ ls("package:hce")
 # deltaWO()
 
 ## ----eval=FALSE---------------------------------------------------------------
-# simORD()
-# simHCE()
-# simTTE()
-# simKHCE()
-
-## ----eval=FALSE---------------------------------------------------------------
 # powerWO()
 # sizeWO()
 # sizeWR()
@@ -53,12 +47,22 @@ ls("package:hce")
 
 ## ----eval=FALSE---------------------------------------------------------------
 # rweibullGF()
+# rlomaxET()
 # dGLL()
 # pGLL()
 # qGLL()
+# oGLL()
 # rGLL()
 # hGLL()
 # HGLL()
+# QTR()
+
+## ----eval=FALSE---------------------------------------------------------------
+# simORD()
+# simHCE()
+# simTTE()
+# simKHCE()
+# simGFR()
 
 ## ----eval=FALSE---------------------------------------------------------------
 # print.hce_results()

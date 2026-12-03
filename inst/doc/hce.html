@@ -1619,7 +1619,7 @@ text-decoration: underline;
 <p>Load the package <code>hce</code> and check the version:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(hce)</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">&quot;hce&quot;</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co">#&gt; [1] &#39;0.9.4.6&#39;</span></span></code></pre></div>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co">#&gt; [1] &#39;0.9.5&#39;</span></span></code></pre></div>
 <p>For citing the package run <code>citation(&quot;hce&quot;)</code> <span class="citation">(<a href="#ref-hce">Gasparyan 2026</a>)</span>.</p>
 </div>
 <div id="definitions" class="section level3">
@@ -1749,12 +1749,12 @@ first, then hospitalization), reducing indeterminate pairings.</p>
 <h2>Examples</h2>
 <p>Here we provide examples of HCE using in clinical trials from
 different therapeutic areas. General considerations for creating HCEs
-can be found in <span class="citation">Gasparyan et al. (<a href="#ref-gasparyan2022design">2022</a>)</span>, <span class="citation">Little et al. (<a href="#ref-khce1">2023</a>)</span>.</p>
+can be found in <span class="citation">(<a href="#ref-gasparyan2022design">Gasparyan et al. 2022</a>)</span>, <span class="citation">(<a href="#ref-khce1">Little et al.
+2023</a>)</span>.</p>
 <div id="kidney-hce" class="section level3">
 <h3>Kidney HCE</h3>
-<p>The kidney HCE defined in <span class="citation">Heerspink et al. (<a href="#ref-khce2">2023</a>)</span> has the following ordinal outcomes
-(for the review of the topic see <span class="citation">Little et al.
-(<a href="#ref-khce1">2023</a>)</span>).</p>
+<p>The kidney HCE <span class="citation">(<a href="#ref-khce2">Heerspink
+et al. 2023</a>)</span> has the following ordinal outcomes.</p>
 <pre><code>#&gt;   Order                                      Category
 #&gt; 1     I                                         Death
 #&gt; 2    II            Dialysis or kidney transplantation
@@ -1784,7 +1784,8 @@ outcomes</p>
 baseline characteristics, <code>ADLB</code> laboratory measurements of
 kidney function, and <code>ADET</code> for the time-to-event outcomes
 with their timing. For the detailed derivation see the <a href="https://cdn-links.lww.com/permalink/jsn/e/jsn_2023_09_29_heerspink_1_sdc1.pdf">Technical
-Appendix</a> in <span class="citation">Heerspink et al. (<a href="#ref-khce2">2023</a>)</span>.</p>
+Appendix</a> <span class="citation">(<a href="#ref-khce2">Heerspink et
+al. 2023</a>)</span>.</p>
 </div>
 <div id="covid-19" class="section level3">
 <h3>COVID-19</h3>
@@ -1826,9 +1827,8 @@ outcome than the late event (reverse of the ranking in categories
 </div>
 <div id="heart-failure" class="section level3">
 <h3>Heart Failure</h3>
-<p>In the Heart Failure population (see <span class="citation">Kondo et
-al. (<a href="#ref-kondo2023use">2023</a>)</span>) the following HCE was
-considered</p>
+<p>In the Heart Failure population <span class="citation">(<a href="#ref-kondo2023use">Kondo et al. 2023</a>)</span> the following HCE
+was considered</p>
 <pre><code>#&gt;   Order                                        Category
 #&gt; 1     I                            Cardiovascular death
 #&gt; 2    II Total (first and recurrent) HF hospitalizations
